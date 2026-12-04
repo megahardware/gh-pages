@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia definitivo para escolher seu próximo laptop potente - Mega Hardware</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="canonical" href="https://www.megahardware.com.br/guia-definitivo-para-escolher-seu-proximo-laptop-potente/" />
+    
+    
+    
+
+    <link rel="stylesheet" href="/themes/gshow_pop_v2/assets/css/style.css?v=2.0">
+    <!-- Bootstrap Icons (Usado internamente pelo CMS e para redes sociais) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Algumas lógicas do CMS dependem de classes Bootstrap puras (RaioX). Injetamos a versão ultra-leve do bootstrap apenas para os blocos do CMS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Sistema de Paletas de Cores -->
+    
+    <style>
+        :root {
+            --accent-color: #0669de !important;
+            --accent-hover: #0550ab !important;
+            --accent-dark: #04408a !important;
+        }
+    </style>
+    
+
+    
+</head>
+<body>
+<header class="gs-header">
+    <div class="gs-header__container">
+        <!-- Lado Esquerdo -->
+        <div class="gs-header__left">
+            <button class="gs-header__menu-btn" id="gs-menu-toggle" aria-label="Abrir Menu">
+                <i class="bi bi-list"></i>
+                <span class="gs-header__menu-text">MENU</span>
+            </button>
+
+            <a href="/" class="gs-header__logo">
+                
+                    <span style="font-family: var(--font-heading-serif); font-weight: 900; font-size: 1.5rem;">gshow</span>
+                
+            </a>
+        </div>
+
+        <!-- Centro: Nome do Site com fonte fina -->
+        <a href="/" class="gs-header__center">
+            Mega Hardware
+        </a>
+
+        <!-- Lado Direito: Buscar -->
+        <div class="gs-header__right">
+            <button class="gs-header__right-item" id="gs-search-toggle" aria-label="Pesquisar" style="background:none; border:none; color:#fff;">
+                <i class="bi bi-search"></i>
+                <span style="text-transform: uppercase;">Buscar</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Overlay de Busca (Search Modal) -->
+<div class="gs-search-overlay" id="gs-search-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; padding:2rem;">
+    <button id="gs-search-close" style="position:absolute; top:20px; right:30px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
+    <div style="max-width:600px; margin: 4rem auto 0; text-align:center;">
+        <input type="text" id="gs-search-input" placeholder="O que você está procurando?" style="width:100%; padding:1rem; font-size:1.5rem; border:none; border-bottom:2px solid var(--accent-color); background:transparent; color:#fff; outline:none; font-family:var(--font-ui);">
+        <div id="gs-search-results" style="margin-top:2rem; text-align:left; max-height:60vh; overflow-y:auto; font-family:var(--font-ui);"></div>
+    </div>
+</div>
+
+<!-- Sub-Barra de Categoria (Rosa Escuro) -->
+<div class="gs-header__subbar">
+    
+        <a href="/categoria/reviews-e-analises/" style="color:#ffffff;">Reviews e Análises</a>
+    
+</div>
+
+<!-- Overlay Escuro do Menu -->
+<div class="gs-overlay" id="gs-overlay"></div>
+
+<!-- Menu Oculto (Offcanvas) -->
+<nav class="gs-nav-offcanvas" id="gs-offcanvas">
+    <button class="gs-nav-offcanvas__close" id="gs-menu-close" aria-label="Fechar Menu">
+        <i class="bi bi-x-lg"></i>
+    </button>
+    <br><br>
+    
+        <a href="/">INÍCIO</a>
+        
+            <a href="/categoria/carreira/">Carreira</a>
+        
+            <a href="/categoria/desenvolvimento/">Desenvolvimento</a>
+        
+            <a href="/categoria/noticias/">Notícias</a>
+        
+            <a href="/categoria/reviews-e-analises/">Reviews e Análises</a>
+        
+            <a href="/categoria/tutoriais-e-dicas/">Tutoriais e Dicas</a>
+        
+    
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- MENU HAMBURGUER LOGIC ---
+        const toggleBtn = document.getElementById('gs-menu-toggle');
+        const closeBtn = document.getElementById('gs-menu-close');
+        const offcanvas = document.getElementById('gs-offcanvas');
+        const overlay = document.getElementById('gs-overlay');
+
+        function openMenu() {
+            offcanvas.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            offcanvas.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (toggleBtn) toggleBtn.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+
+        // --- SEARCH LOGIC ---
+        const searchToggle = document.getElementById('gs-search-toggle');
+        const searchOverlay = document.getElementById('gs-search-overlay');
+        const searchClose = document.getElementById('gs-search-close');
+        const searchInput = document.getElementById('gs-search-input');
+        const searchResults = document.getElementById('gs-search-results');
+        let postsData = [];
+
+        if (searchToggle && searchOverlay) {
+            searchToggle.addEventListener('click', function() {
+                searchOverlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                searchInput.focus();
+                
+                // Fetch posts.json only once
+                if (postsData.length === 0) {
+                    fetch('/posts.json')
+                        .then(response => response.json())
+                        .then(data => { postsData = data; })
+                        .catch(err => console.error('Erro ao carregar pesquisa', err));
+                }
+            });
+            
+            searchClose.addEventListener('click', function() {
+                searchOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase();
+                searchResults.innerHTML = '';
+                if (query.length < 2) return;
+                
+                const filtered = postsData.filter(post => post.title.toLowerCase().includes(query));
+                
+                if (filtered.length === 0) {
+                    searchResults.innerHTML = '<p style="color:#aaa; text-align:center; padding:1rem;">Nenhum resultado encontrado.</p>';
+                    return;
+                }
+                
+                filtered.forEach(post => {
+                    const link = document.createElement('a');
+                    link.href = '/' + post.slug + '/';
+                    link.style.display = 'flex';
+                    link.style.gap = '15px';
+                    link.style.alignItems = 'center';
+                    link.style.padding = '10px 0';
+                    link.style.borderBottom = '1px solid #333';
+                    link.style.color = '#fff';
+                    link.style.textDecoration = 'none';
+                    
+                    let imgHtml = post.image ? `<img src="${post.image}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">` : `<div style="width:60px; height:60px; background:#444; border-radius:4px;"></div>`;
+                    
+                    link.innerHTML = imgHtml + `<div><div style="font-size:0.8rem; color:#aaa;">${post.date || ''}</div><div style="font-weight:700;">${post.title}</div></div>`;
+                    searchResults.appendChild(link);
+                });
+            });
+        }
+    });
+</script>
+
+<main class="container" style="padding-top: 3rem;">
+    <article>
+        <header class="post-header">
+            
+            <h1 class="post-title">Guia definitivo para escolher seu próximo laptop potente</h1>
+            
+            
+
+            <div class="post-meta" style="margin-top: 1rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 1rem 0; max-width: 760px; margin-left: auto; margin-right: auto;">
+                
+                    <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+                        
+                            <i class="bi bi-person-circle" style="font-size: 2rem; color: var(--text-muted);"></i>
+                        
+                        <span style="font-weight: 700; color: var(--text-main);">Por <a href="/autor/joao-matias/" style="color: var(--accent-color);">João Matias</a></span>
+                    </div>
+                
+                <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; flex: 1 1 auto;">
+                    <time datetime="2026-02-26" style="color: var(--text-muted);">
+                        26/02/2026 00:00
+                    </time>
+                    <div style="display: flex; gap: 15px; font-size: 1.3rem; color: var(--accent-color);">
+                        
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+            <figure class="post-featured-image">
+                <img src="/static/uploads/guia-definitivo-para-escolher-seu-proximo-laptop-potente.webp?v=1796395937" alt="Guia definitivo para escolher seu próximo laptop potente">
+            </figure>
+        
+
+        
+
+        <div class="post-content">
+            <p>Escolher um laptop potente envolve uma s&eacute;rie de decis&otilde;es que podem impactar diretamente na experi&ecirc;ncia do usu&aacute;rio, seja para trabalho, estudos, jogos ou cria&ccedil;&atilde;o de conte&uacute;do. Com tantas op&ccedil;&otilde;es dispon&iacute;veis no mercado, entender quais caracter&iacute;sticas fazem a diferen&ccedil;a &eacute; fundamental para garantir um investimento inteligente e duradouro. Desde o processador at&eacute; a bateria, cada componente deve ser avaliado de acordo com as necessidades espec&iacute;ficas de cada pessoa.</p>
+<p>A tecnologia avan&ccedil;a rapidamente, e os laptops potentes de hoje oferecem recursos que facilitam tarefas complexas, como edi&ccedil;&atilde;o de v&iacute;deo em alta resolu&ccedil;&atilde;o, modelagem 3D e execu&ccedil;&atilde;o de softwares pesados. Contudo, o que torna um laptop realmente potente n&atilde;o &eacute; apenas a soma de especifica&ccedil;&otilde;es, mas a sinergia entre elas, que proporciona desempenho est&aacute;vel e eficiente.</p>
+<p>Para quem busca desempenho elevado, &eacute; essencial conhecer as op&ccedil;&otilde;es dispon&iacute;veis e saber identificar o que realmente importa ao escolher um equipamento. A diversidade no mercado inclui modelos com diferentes configura&ccedil;&otilde;es, tamanhos e faixas de pre&ccedil;o, o que pode gerar d&uacute;vidas na hora da compra. Por isso, vale a pena compreender os principais aspectos que definem a pot&ecirc;ncia e a funcionalidade de um laptop.</p>
+<p>De forma natural, surge a pergunta: como encontrar os laptops que oferecem o equil&iacute;brio ideal entre desempenho, portabilidade e custo-benef&iacute;cio? Os <a href="https://www.canalti.com.br/melhores-notebooks-2026-com-melhor-custo-beneficio/" target="_blank" rel="noopener">melhores notebooks</a> s&atilde;o aqueles que alinham processador, mem&oacute;ria, armazenamento e placa gr&aacute;fica de maneira a atender as demandas espec&iacute;ficas do usu&aacute;rio, sem comprometer a mobilidade ou a autonomia da bateria.</p>
+<h2>Entendendo O Processador: O C&eacute;rebro Do Seu Laptop</h2>
+<p>O processador &eacute; o componente mais importante para garantir pot&ecirc;ncia em um laptop. Ele &eacute; respons&aacute;vel pela execu&ccedil;&atilde;o das tarefas e pelo desempenho geral do sistema. Atualmente, as duas principais fabricantes s&atilde;o Intel e AMD, cada uma com linhas espec&iacute;ficas voltadas para diferentes perfis de uso.</p>
+<h3>Intel vs AMD: qual escolher?</h3>
+<p>A Intel tem uma longa tradi&ccedil;&atilde;o no mercado e oferece uma ampla gama de processadores, desde os modelos b&aacute;sicos at&eacute; os mais avan&ccedil;ados da linha Core i7 e i9. J&aacute; a AMD tem ganhado destaque com seus processadores Ryzen, que apresentam &oacute;tima rela&ccedil;&atilde;o custo-benef&iacute;cio e desempenho competitivo, especialmente nas gera&ccedil;&otilde;es mais recentes.</p>
+<p>Para quem busca <strong>desempenho elevado</strong>, os processadores Intel Core i7/i9 e AMD Ryzen 7/9 s&atilde;o indicados, pois contam com m&uacute;ltiplos n&uacute;cleos e threads, al&eacute;m de frequ&ecirc;ncias mais altas, o que resulta em maior velocidade de processamento. Al&eacute;m disso, a arquitetura desses chips influencia diretamente na efici&ecirc;ncia energ&eacute;tica, impactando a dura&ccedil;&atilde;o da bateria.</p>
+<h3>N&uacute;mero de n&uacute;cleos e threads</h3>
+<p>Mais n&uacute;cleos e threads significam maior capacidade de multitarefa e processamento paralelo. Isso &eacute; essencial para atividades como edi&ccedil;&atilde;o de v&iacute;deo, renderiza&ccedil;&atilde;o 3D e execu&ccedil;&atilde;o de m&aacute;quinas virtuais. Um laptop potente deve ter, no m&iacute;nimo, um processador quad-core, mas modelos hexacore ou octacore s&atilde;o ideais para usu&aacute;rios avan&ccedil;ados.</p>
+<h2>Mem&oacute;ria Ram: Garantindo Fluidez E Agilidade</h2>
+<p>A mem&oacute;ria RAM &eacute; fundamental para que o sistema funcione de forma r&aacute;pida e eficiente. Ela armazena temporariamente os dados e programas em uso, permitindo que o processador acesse as informa&ccedil;&otilde;es com agilidade.</p>
+<h3>Quantidade ideal de RAM</h3>
+<p>Para uso b&aacute;sico, 8 GB de RAM podem ser suficientes, mas para quem precisa de um laptop potente, o recomendado &eacute; investir em pelo menos 16 GB. Profissionais que trabalham com edi&ccedil;&atilde;o de v&iacute;deo, design gr&aacute;fico ou jogos pesados podem se beneficiar de 32 GB ou mais.</p>
+<h3>Velocidade e tipo da RAM</h3>
+<p>Al&eacute;m da quantidade, a velocidade da RAM tamb&eacute;m impacta o desempenho. Atualmente, m&oacute;dulos DDR4 s&atilde;o padr&atilde;o, mas laptops mais recentes j&aacute; come&ccedil;am a adotar DDR5, que oferece maior largura de banda e efici&ecirc;ncia energ&eacute;tica. &Eacute; importante verificar a frequ&ecirc;ncia suportada pelo notebook para garantir compatibilidade.</p>
+<h2>Armazenamento: Rapidez Para Acessar Seus Dados</h2>
+<p>O armazenamento determina onde os arquivos, programas e o sistema operacional ficam guardados. Existem diferentes tipos, cada um com vantagens e desvantagens.</p>
+<h3>SSD vs HDD</h3>
+<p>Os <strong>SSDs (Solid State Drives)</strong> s&atilde;o muito mais r&aacute;pidos que os discos r&iacute;gidos tradicionais (HDDs). Eles aceleram o tempo de inicializa&ccedil;&atilde;o do sistema, carregamento de programas e transfer&ecirc;ncia de arquivos. Para um laptop potente, o SSD &eacute; praticamente obrigat&oacute;rio.</p>
+<p>Os HDDs ainda s&atilde;o usados para oferecer maior capacidade por um pre&ccedil;o menor, mas podem comprometer a velocidade geral do equipamento. Uma combina&ccedil;&atilde;o de SSD para o sistema e HDD para armazenamento &eacute; uma op&ccedil;&atilde;o interessante para quem precisa de espa&ccedil;o e performance.</p>
+<h3>Capacidade recomendada</h3>
+<p>Para garantir espa&ccedil;o suficiente para programas pesados e arquivos grandes, o ideal &eacute; ter pelo menos 512 GB de SSD. Quem trabalha com v&iacute;deos em alta resolu&ccedil;&atilde;o ou grandes bibliotecas de dados pode precisar de 1 TB ou mais.</p>
+<h2>Placa De V&iacute;deo Dedicada: Essencial Para Tarefas Gr&aacute;ficas</h2>
+<p>A placa de v&iacute;deo (GPU) &eacute; crucial para quem utiliza softwares que demandam processamento gr&aacute;fico intenso, como jogos, edi&ccedil;&atilde;o de v&iacute;deo ou modelagem 3D.</p>
+<h3>GPU integrada ou dedicada?</h3>
+<p>Laptops com GPU integrada utilizam o processador para executar gr&aacute;ficos, o que &eacute; suficiente para tarefas b&aacute;sicas e consumo de m&iacute;dia. No entanto, para desempenho potente, a GPU dedicada &eacute; indispens&aacute;vel.</p>
+<h3>Op&ccedil;&otilde;es de GPUs dedicadas</h3>
+<p>As principais fabricantes de GPUs para laptops s&atilde;o Nvidia e AMD. As linhas Nvidia GeForce RTX e AMD Radeon RX oferecem pot&ecirc;ncia para jogos recentes e aplica&ccedil;&otilde;es profissionais. Modelos com mem&oacute;ria dedicada de 4 GB ou mais s&atilde;o recomendados para garantir fluidez.</p>
+<h2>Tela: Qualidade Visual E Conforto Para Os Olhos</h2>
+<p>A tela &eacute; o principal ponto de contato do usu&aacute;rio com o laptop, e sua qualidade influencia diretamente o conforto e a produtividade.</p>
+<h3>Tamanho e resolu&ccedil;&atilde;o</h3>
+<p>Laptops potentes costumam variar entre 14 e 17 polegadas, com resolu&ccedil;&atilde;o m&iacute;nima Full HD (1920x1080). Para profissionais de design e edi&ccedil;&atilde;o, telas com resolu&ccedil;&atilde;o 4K proporcionam maior precis&atilde;o e detalhes.</p>
+<h3>Tecnologia do painel</h3>
+<p>Pain&eacute;is IPS oferecem melhores &acirc;ngulos de vis&atilde;o e cores mais fi&eacute;is, enquanto telas OLED, presentes em modelos premium, garantem contraste superior e cores vibrantes.</p>
+<h3>Taxa de atualiza&ccedil;&atilde;o</h3>
+<p>Para gamers e profissionais de v&iacute;deo, uma taxa de atualiza&ccedil;&atilde;o de pelo menos 120 Hz pode melhorar a experi&ecirc;ncia visual, com movimentos mais suaves.</p>
+<h2>Bateria E Portabilidade: Equil&iacute;brio Entre Pot&ecirc;ncia E Autonomia</h2>
+<p>Um laptop potente geralmente consome mais energia devido aos componentes robustos, por isso, a autonomia da bateria &eacute; um fator importante.</p>
+<h3>Capacidade da bateria</h3>
+<p>Baterias com capacidade entre 50 e 70 Wh s&atilde;o comuns em laptops potentes, mas a dura&ccedil;&atilde;o real varia conforme o uso. Modelos com otimiza&ccedil;&atilde;o energ&eacute;tica e processadores eficientes tendem a manter a autonomia por mais tempo.</p>
+<h3>Peso e dimens&otilde;es</h3>
+<p>A portabilidade pode ser afetada pelo tamanho e peso do laptop. Para quem precisa transportar o equipamento diariamente, modelos com at&eacute; 2 kg e design fino s&atilde;o mais indicados.</p>
+<h2>Conectividade E Recursos Extras</h2>
+<p>Al&eacute;m dos componentes principais, a conectividade e funcionalidades adicionais podem fazer diferen&ccedil;a na experi&ecirc;ncia di&aacute;ria.</p>
+<h3>Portas e conectores</h3>
+<p>Verifique se o laptop possui entradas USB-C, USB 3.0, HDMI e leitor de cart&otilde;es SD, dependendo da necessidade. A presen&ccedil;a de Thunderbolt 3 ou 4 &eacute; uma vantagem para transfer&ecirc;ncia r&aacute;pida de dados e conex&atilde;o com monitores externos.</p>
+<h3>Teclado e touchpad</h3>
+<p>Um teclado confort&aacute;vel, retroiluminado e com bom espa&ccedil;amento entre as teclas melhora a produtividade. O touchpad deve ser responsivo e compat&iacute;vel com gestos multitouch.</p>
+<h3>Sistema de refrigera&ccedil;&atilde;o</h3>
+<p>Laptops potentes tendem a aquecer mais, especialmente durante uso intenso. Um sistema eficiente de ventila&ccedil;&atilde;o ajuda a manter a temperatura adequada e evitar queda de desempenho.</p>
+<h2>Or&ccedil;amento: Quanto Investir Em Um Laptop Potente?</h2>
+<p>Definir um or&ccedil;amento &eacute; crucial para equilibrar necessidades e expectativas. Laptops potentes costumam entrar em faixas de pre&ccedil;o mais elevadas, mas existem op&ccedil;&otilde;es com boa rela&ccedil;&atilde;o custo-benef&iacute;cio.</p>
+<h3>Investimento inicial vs durabilidade</h3>
+<p>Vale a pena investir um pouco mais para garantir um equipamento que dure v&aacute;rios anos sem perda significativa de desempenho. Modelos com componentes atualiz&aacute;veis, como RAM e armazenamento, oferecem maior flexibilidade.</p>
+<h3>Promo&ccedil;&otilde;es e garantia</h3>
+<p>Ficar atento a promo&ccedil;&otilde;es, descontos e condi&ccedil;&otilde;es de garantia pode facilitar a compra de um laptop potente sem comprometer a qualidade.</p>
+<h2>Dicas Finais Para Uma Escolha Acertada</h2>
+<p>- <strong>Analise suas necessidades reais</strong>: evite pagar por recursos que n&atilde;o ser&atilde;o utilizados.</p>
+<p>- <strong>Pesquise avalia&ccedil;&otilde;es e reviews</strong>: a experi&ecirc;ncia de outros usu&aacute;rios pode ajudar na decis&atilde;o.</p>
+<p>- <strong>Considere o suporte t&eacute;cnico e assist&ecirc;ncia</strong>: empresas com bom atendimento garantem tranquilidade.</p>
+<p>- <strong>Teste o equipamento, se poss&iacute;vel</strong>: verificar teclado, tela e peso presencialmente pode evitar surpresas.</p>
+<h2>Conclus&atilde;o</h2>
+<p>Selecionar um laptop potente exige aten&ccedil;&atilde;o a v&aacute;rios detalhes t&eacute;cnicos e pr&aacute;ticos que influenciam o desempenho e a usabilidade. Entender o papel do processador, mem&oacute;ria, armazenamento, placa de v&iacute;deo e outros aspectos contribui para uma escolha que atenda &agrave;s expectativas e necessidades espec&iacute;ficas, proporcionando uma experi&ecirc;ncia satisfat&oacute;ria e eficiente. Com essas informa&ccedil;&otilde;es, &eacute; poss&iacute;vel tomar uma decis&atilde;o consciente e investir em um equipamento que acompanhe o ritmo das tarefas di&aacute;rias, garantindo produtividade e entretenimento de qualidade.</p>
+        </div>
+
+        
+    </article>
+</main>
+
+<footer class="gs-footer">
+    <div class="container">
+        <div class="gs-footer__social">
+            
+            
+            
+            
+        </div>
+        
+        <ul class="gs-footer__menu">
+            
+        </ul>
+        
+        
+        <div class="gs-footer__copyright">
+            © 2026 Meu Site - Todos os direitos reservados.
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Carrossel nativo simplificado (substituto das chamadas de script originais caso tenha blocos CMS)
+    document.addEventListener('DOMContentLoaded', function() {
+        document.body.addEventListener('click', function(e) {
+            const btnPrev = e.target.closest('.btn-carousel-prev');
+            if (btnPrev) {
+                const wrapper = btnPrev.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft <= 5) { track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+            const btnNext = e.target.closest('.btn-carousel-next');
+            if (btnNext) {
+                const wrapper = btnNext.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft + track.offsetWidth >= track.scrollWidth - 5) { track.scrollTo({ left: 0, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+        });
+    });
+</script>
+</body>
+</html>
