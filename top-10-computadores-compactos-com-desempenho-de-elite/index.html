@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 10 computadores compactos com desempenho de elite - Mega Hardware</title>
+    <meta name="description" content="">
+    
+    
+    <link rel="canonical" href="https://www.megahardware.com.br/top-10-computadores-compactos-com-desempenho-de-elite/" />
+    
+    
+    
+
+    <link rel="stylesheet" href="/themes/gshow_pop_v2/assets/css/style.css?v=2.0">
+    <!-- Bootstrap Icons (Usado internamente pelo CMS e para redes sociais) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Algumas lógicas do CMS dependem de classes Bootstrap puras (RaioX). Injetamos a versão ultra-leve do bootstrap apenas para os blocos do CMS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Sistema de Paletas de Cores -->
+    
+    <style>
+        :root {
+            --accent-color: #0669de !important;
+            --accent-hover: #0550ab !important;
+            --accent-dark: #04408a !important;
+        }
+    </style>
+    
+
+    
+</head>
+<body>
+<header class="gs-header">
+    <div class="gs-header__container">
+        <!-- Lado Esquerdo -->
+        <div class="gs-header__left">
+            <button class="gs-header__menu-btn" id="gs-menu-toggle" aria-label="Abrir Menu">
+                <i class="bi bi-list"></i>
+                <span class="gs-header__menu-text">MENU</span>
+            </button>
+
+            <a href="/" class="gs-header__logo">
+                
+                    <span style="font-family: var(--font-heading-serif); font-weight: 900; font-size: 1.5rem;">gshow</span>
+                
+            </a>
+        </div>
+
+        <!-- Centro: Nome do Site com fonte fina -->
+        <a href="/" class="gs-header__center">
+            Mega Hardware
+        </a>
+
+        <!-- Lado Direito: Buscar -->
+        <div class="gs-header__right">
+            <button class="gs-header__right-item" id="gs-search-toggle" aria-label="Pesquisar" style="background:none; border:none; color:#fff;">
+                <i class="bi bi-search"></i>
+                <span style="text-transform: uppercase;">Buscar</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Overlay de Busca (Search Modal) -->
+<div class="gs-search-overlay" id="gs-search-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; padding:2rem;">
+    <button id="gs-search-close" style="position:absolute; top:20px; right:30px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
+    <div style="max-width:600px; margin: 4rem auto 0; text-align:center;">
+        <input type="text" id="gs-search-input" placeholder="O que você está procurando?" style="width:100%; padding:1rem; font-size:1.5rem; border:none; border-bottom:2px solid var(--accent-color); background:transparent; color:#fff; outline:none; font-family:var(--font-ui);">
+        <div id="gs-search-results" style="margin-top:2rem; text-align:left; max-height:60vh; overflow-y:auto; font-family:var(--font-ui);"></div>
+    </div>
+</div>
+
+<!-- Sub-Barra de Categoria (Rosa Escuro) -->
+<div class="gs-header__subbar">
+    
+        <a href="/categoria/tutoriais-e-dicas/" style="color:#ffffff;">Tutoriais e Dicas</a>
+    
+</div>
+
+<!-- Overlay Escuro do Menu -->
+<div class="gs-overlay" id="gs-overlay"></div>
+
+<!-- Menu Oculto (Offcanvas) -->
+<nav class="gs-nav-offcanvas" id="gs-offcanvas">
+    <button class="gs-nav-offcanvas__close" id="gs-menu-close" aria-label="Fechar Menu">
+        <i class="bi bi-x-lg"></i>
+    </button>
+    <br><br>
+    
+        <a href="/">INÍCIO</a>
+        
+            <a href="/categoria/carreira/">Carreira</a>
+        
+            <a href="/categoria/desenvolvimento/">Desenvolvimento</a>
+        
+            <a href="/categoria/noticias/">Notícias</a>
+        
+            <a href="/categoria/reviews-e-analises/">Reviews e Análises</a>
+        
+            <a href="/categoria/tutoriais-e-dicas/">Tutoriais e Dicas</a>
+        
+    
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- MENU HAMBURGUER LOGIC ---
+        const toggleBtn = document.getElementById('gs-menu-toggle');
+        const closeBtn = document.getElementById('gs-menu-close');
+        const offcanvas = document.getElementById('gs-offcanvas');
+        const overlay = document.getElementById('gs-overlay');
+
+        function openMenu() {
+            offcanvas.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            offcanvas.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (toggleBtn) toggleBtn.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+
+        // --- SEARCH LOGIC ---
+        const searchToggle = document.getElementById('gs-search-toggle');
+        const searchOverlay = document.getElementById('gs-search-overlay');
+        const searchClose = document.getElementById('gs-search-close');
+        const searchInput = document.getElementById('gs-search-input');
+        const searchResults = document.getElementById('gs-search-results');
+        let postsData = [];
+
+        if (searchToggle && searchOverlay) {
+            searchToggle.addEventListener('click', function() {
+                searchOverlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                searchInput.focus();
+                
+                // Fetch posts.json only once
+                if (postsData.length === 0) {
+                    fetch('/posts.json')
+                        .then(response => response.json())
+                        .then(data => { postsData = data; })
+                        .catch(err => console.error('Erro ao carregar pesquisa', err));
+                }
+            });
+            
+            searchClose.addEventListener('click', function() {
+                searchOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase();
+                searchResults.innerHTML = '';
+                if (query.length < 2) return;
+                
+                const filtered = postsData.filter(post => post.title.toLowerCase().includes(query));
+                
+                if (filtered.length === 0) {
+                    searchResults.innerHTML = '<p style="color:#aaa; text-align:center; padding:1rem;">Nenhum resultado encontrado.</p>';
+                    return;
+                }
+                
+                filtered.forEach(post => {
+                    const link = document.createElement('a');
+                    link.href = '/' + post.slug + '/';
+                    link.style.display = 'flex';
+                    link.style.gap = '15px';
+                    link.style.alignItems = 'center';
+                    link.style.padding = '10px 0';
+                    link.style.borderBottom = '1px solid #333';
+                    link.style.color = '#fff';
+                    link.style.textDecoration = 'none';
+                    
+                    let imgHtml = post.image ? `<img src="${post.image}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">` : `<div style="width:60px; height:60px; background:#444; border-radius:4px;"></div>`;
+                    
+                    link.innerHTML = imgHtml + `<div><div style="font-size:0.8rem; color:#aaa;">${post.date || ''}</div><div style="font-weight:700;">${post.title}</div></div>`;
+                    searchResults.appendChild(link);
+                });
+            });
+        }
+    });
+</script>
+
+<main class="container" style="padding-top: 3rem;">
+    <article>
+        <header class="post-header">
+            
+            <h1 class="post-title">Top 10 computadores compactos com desempenho de elite</h1>
+            
+            
+
+            <div class="post-meta" style="margin-top: 1rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 1rem 0; max-width: 760px; margin-left: auto; margin-right: auto;">
+                
+                    <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+                        
+                            <i class="bi bi-person-circle" style="font-size: 2rem; color: var(--text-muted);"></i>
+                        
+                        <span style="font-weight: 700; color: var(--text-main);">Por <a href="/autor/joao-matias/" style="color: var(--accent-color);">João Matias</a></span>
+                    </div>
+                
+                <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; flex: 1 1 auto;">
+                    <time datetime="2026-02-26" style="color: var(--text-muted);">
+                        26/02/2026 00:00
+                    </time>
+                    <div style="display: flex; gap: 15px; font-size: 1.3rem; color: var(--accent-color);">
+                        
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+            <figure class="post-featured-image">
+                <img src="/static/uploads/top-10-computadores-compactos-com-desempenho-de-elite.webp?v=1796759010" alt="Top 10 computadores compactos com desempenho de elite">
+            </figure>
+        
+
+        
+
+        <div class="post-content">
+            <p>A evolu&ccedil;&atilde;o tecnol&oacute;gica trouxe uma revolu&ccedil;&atilde;o no mundo dos computadores, especialmente no segmento dos dispositivos compactos. Hoje, &eacute; poss&iacute;vel encontrar equipamentos que aliam <strong>portabilidade</strong> e <strong>pot&ecirc;ncia</strong>, atendendo desde profissionais que precisam de mobilidade at&eacute; gamers e criadores de conte&uacute;do que exigem alto desempenho. O mercado oferece op&ccedil;&otilde;es que desafiam a ideia tradicional de que tamanho pequeno significa capacidade limitada. Este texto apresenta uma an&aacute;lise detalhada dos <strong>top 10 computadores compactos com desempenho de elite</strong>, destacando suas principais caracter&iacute;sticas, vantagens e aplica&ccedil;&otilde;es ideais.</p>
+<h2>O Que Define Um Computador Compacto De Alto Desempenho?</h2>
+<p>Antes de listar os modelos de destaque, &eacute; importante entender o que caracteriza um computador compacto com desempenho de elite. Diferente dos desktops convencionais, esses dispositivos s&atilde;o projetados para oferecer uma combina&ccedil;&atilde;o de:</p>
+<p>- <strong>Design compacto e leve</strong>, facilitando o transporte e o uso em diferentes ambientes.</p>
+<p>- <strong>Processadores potentes</strong>, capazes de realizar m&uacute;ltiplas tarefas simultaneamente e executar softwares pesados.</p>
+<p>- <strong>Mem&oacute;ria RAM elevada</strong> e armazenamento r&aacute;pido, como SSDs NVMe, para garantir agilidade no acesso a dados.</p>
+<p>- <strong>Tecnologia gr&aacute;fica avan&ccedil;ada</strong>, essencial para edi&ccedil;&atilde;o de v&iacute;deo, modelagem 3D e jogos.</p>
+<p>- <strong>Boa autonomia de bateria</strong>, especialmente em modelos port&aacute;teis.</p>
+<p>- <strong>Sistema de refrigera&ccedil;&atilde;o eficiente</strong>, evitando o superaquecimento mesmo sob uso intenso.</p>
+<p>Esses fatores fazem com que o usu&aacute;rio n&atilde;o precise abrir m&atilde;o da <strong>mobilidade</strong> para obter uma experi&ecirc;ncia completa e fluida em suas atividades di&aacute;rias.<br><br></p>
+<h2>A Import&acirc;ncia Dos Computadores Compactos Para Os Profissionais M&oacute;veis</h2>
+<p>A demanda por dispositivos que unam <strong>portabilidade</strong> e <strong>alto desempenho</strong> cresceu exponencialmente. Profissionais que trabalham remotamente, freelancers e at&eacute; estudantes precisam de m&aacute;quinas que acompanhem sua rotina din&acirc;mica. Os computadores compactos s&atilde;o a resposta para essa necessidade, pois oferecem:</p>
+<p>- <strong>Desempenho para tarefas complexas</strong>, como edi&ccedil;&atilde;o de v&iacute;deos, modelagem 3D e programa&ccedil;&atilde;o.</p>
+<p>- <strong>Mobilidade para trabalhar de qualquer lugar</strong>, sem depender de esta&ccedil;&otilde;es fixas.</p>
+<p>- <strong>Economia de espa&ccedil;o e praticidade</strong>, facilitando o transporte e instala&ccedil;&atilde;o r&aacute;pida.</p>
+<p>Entre essas op&ccedil;&otilde;es, destacam-se os modelos que tamb&eacute;m est&atilde;o entre os <a href="https://www.canalti.com.br/melhores-notebooks-2026-com-melhor-custo-beneficio/" target="_blank" rel="noopener">melhores notebooks</a> do mercado, pois combinam hardware robusto com recursos avan&ccedil;ados de conectividade e autonomia.</p>
+<h2>Vantagens Dos Computadores Compactos Frente Aos Desktops Tradicionais</h2>
+<p>Os computadores compactos oferecem uma s&eacute;rie de benef&iacute;cios em compara&ccedil;&atilde;o com os desktops convencionais, tornando-se uma escolha cada vez mais popular para diferentes perfis de usu&aacute;rios:</p>
+<p>- <strong>Economia de espa&ccedil;o</strong>: Ideais para ambientes pequenos, escrit&oacute;rios dom&eacute;sticos ou locais de trabalho compartilhados.</p>
+<p>- <strong>Facilidade de transporte</strong>: Alguns modelos s&atilde;o t&atilde;o leves que podem ser facilmente levados em mochilas ou malas, sem comprometer o desempenho.</p>
+<p>- <strong>Consumo energ&eacute;tico reduzido</strong>: Geralmente, t&ecirc;m componentes que demandam menos energia, o que tamb&eacute;m contribui para maior autonomia da bateria.</p>
+<p>- <strong>Instala&ccedil;&atilde;o r&aacute;pida</strong>: Normalmente, exigem menos cabos e acess&oacute;rios, facilitando a configura&ccedil;&atilde;o e o uso imediato.</p>
+<p>- <strong>Est&eacute;tica moderna</strong>: Designs minimalistas e elegantes que se encaixam bem em qualquer ambiente.</p>
+<p>Essas vantagens, aliadas &agrave; tecnologia atual, fazem com que os computadores compactos atendam tanto a demandas profissionais quanto de lazer.</p>
+<h2>Crit&eacute;rios Para Sele&ccedil;&atilde;o Dos Computadores Compactos Com Desempenho De Elite</h2>
+<p>Para compor a lista dos <strong>10 melhores computadores compactos</strong>, foram considerados crit&eacute;rios t&eacute;cnicos e pr&aacute;ticos que influenciam diretamente na experi&ecirc;ncia do usu&aacute;rio:</p>
+<p>- <strong>Processador</strong>: Prioridade para CPUs de &uacute;ltima gera&ccedil;&atilde;o, como Intel Core i7/i9, AMD Ryzen 7/9 e equivalentes.</p>
+<p>- <strong>Mem&oacute;ria RAM</strong>: M&iacute;nimo de 16 GB para garantir fluidez em multitarefas e aplica&ccedil;&otilde;es pesadas.</p>
+<p>- <strong>Armazenamento</strong>: SSDs NVMe de alta velocidade, com capacidade a partir de 512 GB.</p>
+<p>- <strong>Placa gr&aacute;fica</strong>: GPUs dedicadas, essenciais para trabalhos gr&aacute;ficos e jogos.</p>
+<p>- <strong>Portabilidade</strong>: Peso e dimens&otilde;es que permitam f&aacute;cil transporte e uso em diferentes locais.</p>
+<p>- <strong>Conectividade</strong>: Diversidade de portas, incluindo USB-C, HDMI e leitor de cart&otilde;es.</p>
+<p>- <strong>Avalia&ccedil;&atilde;o de usu&aacute;rios e especialistas</strong>: Feedbacks reais e an&aacute;lises t&eacute;cnicas para assegurar confiabilidade.</p>
+<p>Com base nesses pontos, a sele&ccedil;&atilde;o apresenta op&ccedil;&otilde;es que equilibram <strong>pot&ecirc;ncia, mobilidade e custo-benef&iacute;cio</strong>.</p>
+<h2>1. Intel Nuc 12 Extreme</h2>
+<p>O Intel NUC 12 Extreme &eacute; uma refer&ecirc;ncia em computadores compactos que entregam alta performance. Com processador Intel Core i7 de 12&ordf; gera&ccedil;&atilde;o e suporte para placas gr&aacute;ficas dedicadas, &eacute; perfeito para tarefas que exigem muito processamento, como edi&ccedil;&atilde;o de v&iacute;deo em 4K e jogos.</p>
+<p>O design modular permite upgrades simples, e as dimens&otilde;es reduzidas facilitam a instala&ccedil;&atilde;o em qualquer ambiente. Al&eacute;m disso, oferece m&uacute;ltiplas portas USB e suporte para Wi-Fi 6, garantindo conectividade &aacute;gil.</p>
+<h2>2. Apple Mac Mini M2 Pro</h2>
+<p>O Mac Mini com chip M2 Pro &eacute; uma op&ccedil;&atilde;o potente para usu&aacute;rios do ecossistema Apple. Seu processador de alto desempenho assegura rapidez em edi&ccedil;&atilde;o de fotos, v&iacute;deos e desenvolvimento de software. O sistema macOS &eacute; otimizado para aproveitar ao m&aacute;ximo o hardware compacto.</p>
+<p>Apesar do tamanho reduzido, o Mac Mini traz v&aacute;rias portas Thunderbolt e HDMI, ampliando sua compatibilidade com monitores e acess&oacute;rios. &Eacute; uma escolha s&oacute;lida para profissionais criativos que buscam efici&ecirc;ncia com design minimalista.</p>
+<h2>3. Asus Rog Flow Z13</h2>
+<p>Este modelo ultraport&aacute;til da ASUS combina a versatilidade de um tablet com a pot&ecirc;ncia de um notebook gamer. Equipado com processadores Intel Core i9 e placas gr&aacute;ficas NVIDIA RTX, o ROG Flow Z13 oferece desempenho de elite para jogos e aplica&ccedil;&otilde;es 3D.</p>
+<p>Al&eacute;m disso, a tela t&aacute;til de alta resolu&ccedil;&atilde;o e a possibilidade de conex&atilde;o com GPUs externas tornam este computador uma ferramenta flex&iacute;vel para quem exige mobilidade sem abrir m&atilde;o da performance.</p>
+<h2>4. Lenovo Thinkcentre M90Q Tiny Gen 3</h2>
+<p>Projetado para uso corporativo, o ThinkCentre M90q Tiny &eacute; um mini PC que oferece robustez e alto desempenho. Com processadores Intel vPro e op&ccedil;&otilde;es de mem&oacute;ria expans&iacute;vel, atende demandas corporativas, desde tarefas administrativas at&eacute; softwares especializados.</p>
+<p>A seguran&ccedil;a &eacute; um diferencial, com recursos integrados para prote&ccedil;&atilde;o de dados. O tamanho compacto facilita a instala&ccedil;&atilde;o em espa&ccedil;os limitados, perfeito para escrit&oacute;rios modernos.</p>
+<h2>5. Microsoft Surface Studio 2</h2>
+<p>O Surface Studio 2 &eacute; uma esta&ccedil;&atilde;o de trabalho compacta focada em criatividade e produtividade. Sua tela sens&iacute;vel ao toque de alta defini&ccedil;&atilde;o e a capacidade de inclina&ccedil;&atilde;o facilitam o design gr&aacute;fico e edi&ccedil;&atilde;o de fotos.</p>
+<p>Com processadores Intel Core i7 e placas gr&aacute;ficas dedicadas, este computador compacto &eacute; ideal para artistas digitais e profissionais que buscam uma experi&ecirc;ncia imersiva e eficiente.</p>
+<h2>6. Hp Z2 Mini G9</h2>
+<p>Este mini workstation da HP &eacute; voltado para profissionais que necessitam de pot&ecirc;ncia em um formato compacto. Equipado com processadores Intel Xeon e GPUs NVIDIA Quadro, ele atende perfeitamente a demandas de CAD, engenharia e an&aacute;lises complexas.</p>
+<p>Sua estrutura refor&ccedil;ada e sistema de refrigera&ccedil;&atilde;o eficiente permitem uso cont&iacute;nuo sem perda de desempenho, sendo uma excelente solu&ccedil;&atilde;o para ambientes corporativos que valorizam o espa&ccedil;o.</p>
+<h2>7. Gigabyte Brix Pro</h2>
+<p>O Gigabyte Brix Pro &eacute; um mini PC que combina design compacto com configura&ccedil;&otilde;es poderosas. Com processadores Intel Core i7 e op&ccedil;&otilde;es de mem&oacute;ria expans&iacute;vel, &eacute; ideal para quem busca uma m&aacute;quina para entretenimento, trabalho e jogos.</p>
+<p>Suas m&uacute;ltiplas portas e suporte a m&uacute;ltiplos monitores aumentam a produtividade, enquanto o consumo energ&eacute;tico reduzido garante efici&ecirc;ncia.</p>
+<h2>8. Razer Tomahawk N1</h2>
+<p>Este mini PC gamer da Razer destaca-se pelo design futurista e desempenho gr&aacute;fico superior. Equipado com processadores AMD Ryzen e GPUs NVIDIA RTX, &eacute; capaz de rodar os t&iacute;tulos mais recentes com alta qualidade gr&aacute;fica.</p>
+<p>Al&eacute;m disso, o sistema modular permite upgrades f&aacute;ceis, prolongando sua vida &uacute;til e adaptando-se &agrave;s necessidades do usu&aacute;rio.</p>
+<h2>9. Dell Optiplex 7090 Ultra</h2>
+<p>A Dell oferece com o OptiPlex 7090 Ultra uma solu&ccedil;&atilde;o inovadora: o computador compacto que se encaixa discretamente atr&aacute;s do monitor, economizando espa&ccedil;o na mesa.</p>
+<p>Com processadores Intel Core de 11&ordf; gera&ccedil;&atilde;o e op&ccedil;&otilde;es robustas de mem&oacute;ria, &eacute; indicado para ambientes corporativos que buscam efici&ecirc;ncia, organiza&ccedil;&atilde;o e alto desempenho.</p>
+<h2>10. Msi Cubi 5</h2>
+<p>O MSI Cubi 5 &eacute; um mini PC vers&aacute;til, com configura&ccedil;&otilde;es que atendem desde tarefas b&aacute;sicas at&eacute; demandas mais exigentes. Seu design pequeno e silencioso o torna ideal para home office e ambientes que exigem discri&ccedil;&atilde;o.</p>
+<p>Com processadores Intel Core e suporte para SSDs r&aacute;pidos, oferece uma experi&ecirc;ncia &aacute;gil, mesmo em atividades multitarefas.</p>
+<h2>Considera&ccedil;&otilde;es Finais Sobre Computadores Compactos De Alto Desempenho</h2>
+<p>Computadores compactos com desempenho de elite representam o futuro da computa&ccedil;&atilde;o pessoal e profissional, combinando o melhor de dois mundos: <strong>portabilidade</strong> e <strong>poder de processamento</strong>. A variedade dispon&iacute;vel no mercado permite que cada usu&aacute;rio encontre um modelo alinhado &agrave;s suas necessidades espec&iacute;ficas, seja para trabalhar em projetos complexos, jogar com qualidade ou criar conte&uacute;dos digitais.</p>
+<p>A escolha do equipamento ideal deve considerar n&atilde;o apenas as especifica&ccedil;&otilde;es t&eacute;cnicas, mas tamb&eacute;m o perfil de uso, o ambiente e a necessidade de mobilidade. Assim, &eacute; poss&iacute;vel aproveitar ao m&aacute;ximo a tecnologia atual, garantindo produtividade e conforto em qualquer situa&ccedil;&atilde;o.</p>
+<p>---</p>
+<p>Este levantamento dos principais computadores compactos destaca a inova&ccedil;&atilde;o constante no setor, mostrando que tamanho n&atilde;o &eacute; mais sin&ocirc;nimo de limita&ccedil;&atilde;o, mas sim de efici&ecirc;ncia e modernidade. Aproveitar esses avan&ccedil;os &eacute; fundamental para manter-se competitivo e conectado no mundo digital.</p>
+        </div>
+
+        
+    </article>
+</main>
+
+<footer class="gs-footer">
+    <div class="container">
+        <div class="gs-footer__social">
+            
+            
+            
+            
+        </div>
+        
+        <ul class="gs-footer__menu">
+            
+        </ul>
+        
+        
+        <div class="gs-footer__copyright">
+            © 2026 Meu Site - Todos os direitos reservados.
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Carrossel nativo simplificado (substituto das chamadas de script originais caso tenha blocos CMS)
+    document.addEventListener('DOMContentLoaded', function() {
+        document.body.addEventListener('click', function(e) {
+            const btnPrev = e.target.closest('.btn-carousel-prev');
+            if (btnPrev) {
+                const wrapper = btnPrev.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft <= 5) { track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+            const btnNext = e.target.closest('.btn-carousel-next');
+            if (btnNext) {
+                const wrapper = btnNext.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft + track.offsetWidth >= track.scrollWidth - 5) { track.scrollTo({ left: 0, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+        });
+    });
+</script>
+</body>
+</html>
