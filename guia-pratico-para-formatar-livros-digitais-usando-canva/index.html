@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia prático para formatar livros digitais usando Canva - Mega Hardware</title>
+    <meta name="description" content="Aprenda a formatar livros digitais facilmente com nosso guia prático usando Canva. Passo a passo simples para criar e publicar seu eBook!">
+    
+    
+    <link rel="canonical" href="https://www.megahardware.com.br/guia-pratico-para-formatar-livros-digitais-usando-canva/" />
+    
+    
+    
+
+    <link rel="stylesheet" href="/themes/gshow_pop_v2/assets/css/style.css?v=2.0">
+    <!-- Bootstrap Icons (Usado internamente pelo CMS e para redes sociais) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Algumas lógicas do CMS dependem de classes Bootstrap puras (RaioX). Injetamos a versão ultra-leve do bootstrap apenas para os blocos do CMS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Sistema de Paletas de Cores -->
+    
+    <style>
+        :root {
+            --accent-color: #0669de !important;
+            --accent-hover: #0550ab !important;
+            --accent-dark: #04408a !important;
+        }
+    </style>
+    
+
+    
+</head>
+<body>
+<header class="gs-header">
+    <div class="gs-header__container">
+        <!-- Lado Esquerdo -->
+        <div class="gs-header__left">
+            <button class="gs-header__menu-btn" id="gs-menu-toggle" aria-label="Abrir Menu">
+                <i class="bi bi-list"></i>
+                <span class="gs-header__menu-text">MENU</span>
+            </button>
+
+            <a href="/" class="gs-header__logo">
+                
+                    <span style="font-family: var(--font-heading-serif); font-weight: 900; font-size: 1.5rem;">gshow</span>
+                
+            </a>
+        </div>
+
+        <!-- Centro: Nome do Site com fonte fina -->
+        <a href="/" class="gs-header__center">
+            Mega Hardware
+        </a>
+
+        <!-- Lado Direito: Buscar -->
+        <div class="gs-header__right">
+            <button class="gs-header__right-item" id="gs-search-toggle" aria-label="Pesquisar" style="background:none; border:none; color:#fff;">
+                <i class="bi bi-search"></i>
+                <span style="text-transform: uppercase;">Buscar</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Overlay de Busca (Search Modal) -->
+<div class="gs-search-overlay" id="gs-search-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; padding:2rem;">
+    <button id="gs-search-close" style="position:absolute; top:20px; right:30px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer;"><i class="bi bi-x-lg"></i></button>
+    <div style="max-width:600px; margin: 4rem auto 0; text-align:center;">
+        <input type="text" id="gs-search-input" placeholder="O que você está procurando?" style="width:100%; padding:1rem; font-size:1.5rem; border:none; border-bottom:2px solid var(--accent-color); background:transparent; color:#fff; outline:none; font-family:var(--font-ui);">
+        <div id="gs-search-results" style="margin-top:2rem; text-align:left; max-height:60vh; overflow-y:auto; font-family:var(--font-ui);"></div>
+    </div>
+</div>
+
+<!-- Sub-Barra de Categoria (Rosa Escuro) -->
+<div class="gs-header__subbar">
+    
+        <a href="/categoria/tutoriais-e-dicas/" style="color:#ffffff;">Tutoriais e Dicas</a>
+    
+</div>
+
+<!-- Overlay Escuro do Menu -->
+<div class="gs-overlay" id="gs-overlay"></div>
+
+<!-- Menu Oculto (Offcanvas) -->
+<nav class="gs-nav-offcanvas" id="gs-offcanvas">
+    <button class="gs-nav-offcanvas__close" id="gs-menu-close" aria-label="Fechar Menu">
+        <i class="bi bi-x-lg"></i>
+    </button>
+    <br><br>
+    
+        <a href="/">INÍCIO</a>
+        
+            <a href="/categoria/carreira/">Carreira</a>
+        
+            <a href="/categoria/desenvolvimento/">Desenvolvimento</a>
+        
+            <a href="/categoria/noticias/">Notícias</a>
+        
+            <a href="/categoria/reviews-e-analises/">Reviews e Análises</a>
+        
+            <a href="/categoria/tutoriais-e-dicas/">Tutoriais e Dicas</a>
+        
+    
+</nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- MENU HAMBURGUER LOGIC ---
+        const toggleBtn = document.getElementById('gs-menu-toggle');
+        const closeBtn = document.getElementById('gs-menu-close');
+        const offcanvas = document.getElementById('gs-offcanvas');
+        const overlay = document.getElementById('gs-overlay');
+
+        function openMenu() {
+            offcanvas.classList.add('open');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            offcanvas.classList.remove('open');
+            overlay.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        if (toggleBtn) toggleBtn.addEventListener('click', openMenu);
+        if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+        if (overlay) overlay.addEventListener('click', closeMenu);
+
+        // --- SEARCH LOGIC ---
+        const searchToggle = document.getElementById('gs-search-toggle');
+        const searchOverlay = document.getElementById('gs-search-overlay');
+        const searchClose = document.getElementById('gs-search-close');
+        const searchInput = document.getElementById('gs-search-input');
+        const searchResults = document.getElementById('gs-search-results');
+        let postsData = [];
+
+        if (searchToggle && searchOverlay) {
+            searchToggle.addEventListener('click', function() {
+                searchOverlay.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                searchInput.focus();
+                
+                // Fetch posts.json only once
+                if (postsData.length === 0) {
+                    fetch('/posts.json')
+                        .then(response => response.json())
+                        .then(data => { postsData = data; })
+                        .catch(err => console.error('Erro ao carregar pesquisa', err));
+                }
+            });
+            
+            searchClose.addEventListener('click', function() {
+                searchOverlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            searchInput.addEventListener('input', function(e) {
+                const query = e.target.value.toLowerCase();
+                searchResults.innerHTML = '';
+                if (query.length < 2) return;
+                
+                const filtered = postsData.filter(post => post.title.toLowerCase().includes(query));
+                
+                if (filtered.length === 0) {
+                    searchResults.innerHTML = '<p style="color:#aaa; text-align:center; padding:1rem;">Nenhum resultado encontrado.</p>';
+                    return;
+                }
+                
+                filtered.forEach(post => {
+                    const link = document.createElement('a');
+                    link.href = '/' + post.slug + '/';
+                    link.style.display = 'flex';
+                    link.style.gap = '15px';
+                    link.style.alignItems = 'center';
+                    link.style.padding = '10px 0';
+                    link.style.borderBottom = '1px solid #333';
+                    link.style.color = '#fff';
+                    link.style.textDecoration = 'none';
+                    
+                    let imgHtml = post.image ? `<img src="${post.image}" style="width:60px; height:60px; object-fit:cover; border-radius:4px;">` : `<div style="width:60px; height:60px; background:#444; border-radius:4px;"></div>`;
+                    
+                    link.innerHTML = imgHtml + `<div><div style="font-size:0.8rem; color:#aaa;">${post.date || ''}</div><div style="font-weight:700;">${post.title}</div></div>`;
+                    searchResults.appendChild(link);
+                });
+            });
+        }
+    });
+</script>
+
+<main class="container" style="padding-top: 3rem;">
+    <article>
+        <header class="post-header">
+            
+            <h1 class="post-title">Guia prático para formatar livros digitais usando Canva</h1>
+            
+            
+                <p style="font-size: 1.25rem; color: var(--text-muted); max-width: 800px; margin: 0 auto 2rem; line-height: 1.5;">Aprenda a formatar livros digitais facilmente com nosso guia prático usando Canva. Passo a passo simples para criar e publicar seu eBook!</p>
+            
+
+            <div class="post-meta" style="margin-top: 1rem; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 1rem 0; max-width: 760px; margin-left: auto; margin-right: auto;">
+                
+                    <div style="display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+                        
+                            <i class="bi bi-person-circle" style="font-size: 2rem; color: var(--text-muted);"></i>
+                        
+                        <span style="font-weight: 700; color: var(--text-main);">Por <a href="/autor/joao-matias/" style="color: var(--accent-color);">João Matias</a></span>
+                    </div>
+                
+                <div style="display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem; flex: 1 1 auto;">
+                    <time datetime="2026-12-12" style="color: var(--text-muted);">
+                        12/12/2026 00:00
+                    </time>
+                    <div style="display: flex; gap: 15px; font-size: 1.3rem; color: var(--accent-color);">
+                        
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+            <figure class="post-featured-image">
+                <img src="/static/uploads/guia-pratico-para-formatar-livros-digitais-usando-canva.jpg" alt="Guia prático para formatar livros digitais usando Canva">
+            </figure>
+        
+
+        
+
+        <div class="post-content">
+            <p>A cria&ccedil;&atilde;o de livros digitais tem ganhado cada vez mais espa&ccedil;o no mercado editorial, especialmente com a facilidade proporcionada pelas ferramentas digitais. Entre essas ferramentas, o <strong>Canva</strong> destaca-se como uma plataforma vers&aacute;til e intuitiva, ideal para autores, designers e empreendedores que desejam formatar seus livros de maneira profissional e sem complica&ccedil;&otilde;es. Este guia pr&aacute;tico foi desenvolvido para mostrar passo a passo como utilizar o Canva para formatar livros digitais, garantindo um resultado visual atraente e adequado para diversas plataformas de publica&ccedil;&atilde;o.</p>
+<h2>Por Que Usar O Canva Para Formatar Livros Digitais?</h2>
+<p>O Canva &eacute; uma ferramenta de design gr&aacute;fico online que oferece uma interface amig&aacute;vel, modelos pr&eacute;-definidos e recursos poderosos para edi&ccedil;&atilde;o visual. Para quem deseja formatar um livro digital, o Canva apresenta vantagens significativas:</p>
+<p>- <strong>Acessibilidade</strong>: Pode ser utilizado diretamente no navegador, sem necessidade de instala&ccedil;&atilde;o.</p>
+<p>- <strong>Facilidade de uso</strong>: Interface intuitiva que permite a cria&ccedil;&atilde;o e edi&ccedil;&atilde;o mesmo para quem n&atilde;o tem experi&ecirc;ncia com softwares de design.</p>
+<p>- <strong>Modelos personaliz&aacute;veis</strong>: Diversos templates para eBooks, capas e p&aacute;ginas internas, que podem ser ajustados conforme a necessidade.</p>
+<p>- <strong>Exporta&ccedil;&atilde;o em diversos formatos</strong>: PDF, PNG, JPG, entre outros, facilitando a publica&ccedil;&atilde;o em plataformas digitais.</p>
+<p>- <strong>Recursos de colabora&ccedil;&atilde;o</strong>: Possibilidade de trabalhar em equipe, facilitando revis&otilde;es e ajustes.</p>
+<p>Com esses benef&iacute;cios, o Canva se torna uma excelente escolha para quem deseja criar livros digitais com qualidade visual sem investir em softwares caros ou complexos.</p>
+<p><a href="https://printstore.com.br/blog/8-dicas-para-uma-boa-diagramacao-de-livros/" target="_blank" rel="noopener">Passos Iniciais Para Formatar Livros Digitais No Canva</a>. Antes de come&ccedil;ar a formatar seu livro digital, &eacute; importante definir alguns pontos essenciais para garantir que o projeto atenda aos requisitos t&eacute;cnicos e est&eacute;ticos.</p>
+<h3>Defini&ccedil;&atilde;o do tamanho da p&aacute;gina</h3>
+<p>O tamanho da p&aacute;gina &eacute; um dos primeiros detalhes a serem definidos. O formato padr&atilde;o para eBooks costuma ser o A5 (148 x 210 mm) ou o formato US Letter (8,5 x 11 polegadas), dependendo da plataforma em que o livro ser&aacute; publicado. O Canva permite criar um design com dimens&otilde;es personalizadas, o que &eacute; fundamental para ajustar o livro ao padr&atilde;o desejado.</p>
+<p>Para definir o tamanho da p&aacute;gina:</p>
+<p>1. Acesse o Canva e clique em "Criar um design".</p>
+<p>2. Selecione "Dimens&otilde;es personalizadas".</p>
+<p>3. Insira a largura e altura conforme o padr&atilde;o escolhido (por exemplo, 1480 x 2100 px para A5 em pixels, considerando 300 dpi para qualidade de impress&atilde;o).</p>
+<h3>Escolha do layout e estilo visual</h3>
+<p>O estilo visual do livro digital influencia diretamente na experi&ecirc;ncia do leitor. &Eacute; importante escolher fontes leg&iacute;veis, cores que facilitem a leitura e um layout que organize o conte&uacute;do de forma clara.</p>
+<p>- <strong>Tipografia</strong>: Prefira fontes simples e de f&aacute;cil leitura, como Arial, Open Sans ou Lato.</p>
+<p>- <strong>Cores</strong>: Utilize combina&ccedil;&otilde;es que n&atilde;o prejudiquem a leitura, como texto escuro em fundo claro.</p>
+<p>- <strong>Margens</strong>: Mantenha margens adequadas para que o texto n&atilde;o fique muito pr&oacute;ximo das bordas.</p>
+<h2>Como Diagramar Um Livro No Canva: Passo A Passo Detalhado</h2>
+<p>Formatar um livro digital envolve a organiza&ccedil;&atilde;o do conte&uacute;do em p&aacute;ginas visualmente agrad&aacute;veis e funcionais. A seguir, um guia para diagramar seu livro usando o Canva.</p>
+<h3>Criando a capa do livro</h3>
+<p>A capa &eacute; a primeira impress&atilde;o que o leitor ter&aacute; do seu livro, por isso deve ser impactante e coerente com o conte&uacute;do. O Canva oferece diversos modelos de capas de eBook que podem ser personalizados.</p>
+<p><strong>Passos para criar a capa:</strong></p>
+<p>1. Na tela inicial do Canva, busque por "Capa de eBook".</p>
+<p>2. Escolha um template que combine com o tema do seu livro.</p>
+<p>3. Edite textos, imagens e cores conforme a identidade visual do seu projeto.</p>
+<p>4. Use imagens de alta qualidade e elementos gr&aacute;ficos que chamem aten&ccedil;&atilde;o.</p>
+<p>5. Salve a capa em alta resolu&ccedil;&atilde;o, preferencialmente em PDF ou PNG.</p>
+<h3>Estruturando o conte&uacute;do interno</h3>
+<p>Cada p&aacute;gina do livro digital deve ser cuidadosamente estruturada para facilitar a leitura e manter o interesse do leitor.</p>
+<p><strong>Dicas para organizar o conte&uacute;do:</strong></p>
+<p>- Divida o texto em par&aacute;grafos curtos.</p>
+<p>- Use t&iacute;tulos e subt&iacute;tulos para guiar o leitor.</p>
+<p>- Insira listas numeradas ou com marcadores para destacar pontos importantes.</p>
+<p>- Utilize elementos gr&aacute;ficos, como linhas e caixas de texto, para separar se&ccedil;&otilde;es.</p>
+<p>No Canva, &eacute; poss&iacute;vel duplicar p&aacute;ginas para manter um padr&atilde;o visual e economizar tempo.</p>
+<h3>Inserindo elementos gr&aacute;ficos</h3>
+<p>Imagens, ilustra&ccedil;&otilde;es e gr&aacute;ficos podem enriquecer o conte&uacute;do, tornando o livro mais atrativo e did&aacute;tico.</p>
+<p><strong>Como inserir gr&aacute;ficos e imagens:</strong></p>
+<p>- Use a aba "Uploads" para adicionar imagens pr&oacute;prias.</p>
+<p>- Explore a biblioteca do Canva para encontrar ilustra&ccedil;&otilde;es e &iacute;cones gratuitos ou pagos.</p>
+<p>- Ajuste o tamanho e a posi&ccedil;&atilde;o das imagens para que n&atilde;o atrapalhem a leitura.</p>
+<p>- Mantenha um equil&iacute;brio entre texto e elementos gr&aacute;ficos para n&atilde;o sobrecarregar a p&aacute;gina.</p>
+<h3>Ajustando a tipografia e espa&ccedil;amento</h3>
+<p>A legibilidade &eacute; fundamental em livros digitais. Ajustar a tipografia e o espa&ccedil;amento entre linhas e par&aacute;grafos ajuda a criar uma leitura confort&aacute;vel.</p>
+<p>No Canva, selecione o texto e utilize as op&ccedil;&otilde;es de:</p>
+<p>- <strong>Fonte</strong>: escolha uma fonte clara.</p>
+<p>- <strong>Tamanho da fonte</strong>: geralmente, entre 12 e 14 pontos para o corpo do texto.</p>
+<p>- <strong>Espa&ccedil;amento entre linhas</strong>: 1,15 a 1,5 &eacute; o ideal para leitura digital.</p>
+<p>- <strong>Espa&ccedil;amento entre par&aacute;grafos</strong>: para separar se&ccedil;&otilde;es de forma clara.</p>
+<h3>Criando sum&aacute;rio e links internos</h3>
+<p>Um sum&aacute;rio interativo facilita a navega&ccedil;&atilde;o no livro digital, especialmente em formatos como PDF.</p>
+<p>Para criar um sum&aacute;rio no Canva:</p>
+<p>1. Insira uma p&aacute;gina no in&iacute;cio do documento.</p>
+<p>2. Liste os cap&iacute;tulos e se&ccedil;&otilde;es.</p>
+<p>3. Use a fun&ccedil;&atilde;o de links para conectar os itens do sum&aacute;rio &agrave;s respectivas p&aacute;ginas (dispon&iacute;vel na exporta&ccedil;&atilde;o em PDF).</p>
+<p>Esse recurso melhora a usabilidade e a experi&ecirc;ncia do leitor.</p>
+<h2>Exportando E Publicando O Livro Digital</h2>
+<p>Ap&oacute;s formatar o livro digital no Canva, o pr&oacute;ximo passo &eacute; exportar o arquivo para o formato adequado.</p>
+<h3>Melhor formato para exporta&ccedil;&atilde;o</h3>
+<p>O PDF &eacute; o formato mais utilizado para livros digitais, pois preserva a formata&ccedil;&atilde;o e pode ser lido em diversos dispositivos.</p>
+<p>No Canva, para exportar em PDF:</p>
+<p>1. Clique em "Compartilhar" ou "Baixar".</p>
+<p>2. Selecione "PDF padr&atilde;o" para livros digitais.</p>
+<p>3. Se desejar alta qualidade para impress&atilde;o, escolha "PDF para impress&atilde;o".</p>
+<p>4. Marque a op&ccedil;&atilde;o de incluir links se criou um sum&aacute;rio interativo.</p>
+<h3>Publica&ccedil;&atilde;o em plataformas digitais</h3>
+<p>Depois de exportar o arquivo, o livro pode ser publicado em v&aacute;rias plataformas, como Amazon Kindle, Google Play Livros, Kobo, entre outras. Cada plataforma tem suas especificidades quanto ao formato e tamanho do arquivo, mas o PDF costuma ser aceito em boa parte delas.</p>
+<p>Tamb&eacute;m &eacute; poss&iacute;vel distribuir o livro digital em seu pr&oacute;prio site ou atrav&eacute;s de redes sociais, aumentando o alcance e a visibilidade da obra.</p>
+<h2>Dicas Avan&ccedil;adas Para Aprimorar A Formata&ccedil;&atilde;o No Canva</h2>
+<p>Para quem deseja dar um toque profissional extra ao livro digital, algumas pr&aacute;ticas avan&ccedil;adas podem ser aplicadas.</p>
+<h3>Uso de grids e guias para alinhamento</h3>
+<p>O Canva permite ativar guias e grids que ajudam a alinhar elementos na p&aacute;gina, garantindo um layout mais organizado e harm&ocirc;nico.</p>
+<p>- Ative as grades no menu de configura&ccedil;&otilde;es.</p>
+<p>- Posicione textos e imagens seguindo essas linhas para manter a consist&ecirc;ncia visual.</p>
+<h3>Aplica&ccedil;&atilde;o de estilos e paletas de cores personalizadas</h3>
+<p>Definir uma paleta de cores exclusiva para o livro cria uma identidade visual forte.</p>
+<p>- Utilize a ferramenta de cores para salvar combina&ccedil;&otilde;es.</p>
+<p>- Aplique essas cores em t&iacute;tulos, subt&iacute;tulos e elementos gr&aacute;ficos.</p>
+<h3>Salvamento de templates personalizados</h3>
+<p>Se voc&ecirc; planeja criar uma s&eacute;rie de livros ou atualiza&ccedil;&otilde;es, salvar seu projeto como template facilita futuras edi&ccedil;&otilde;es.</p>
+<p>- Duplique o arquivo original.</p>
+<p>- Fa&ccedil;a altera&ccedil;&otilde;es mantendo o padr&atilde;o de design.</p>
+<h2>Erros Comuns Ao Formatar Livros Digitais No Canva E Como Evit&aacute;-Los</h2>
+<p>Embora o Canva seja intuitivo, alguns erros podem comprometer a qualidade do livro digital. Confira os principais e como evit&aacute;-los.</p>
+<h3>Texto ileg&iacute;vel</h3>
+<p>Evite fontes muito decorativas ou tamanho muito pequeno. Teste a leitura em diferentes dispositivos antes de finalizar.</p>
+<h3>Margens insuficientes</h3>
+<p>N&atilde;o deixe o texto muito pr&oacute;ximo das bordas, para evitar cortes na impress&atilde;o ou dificuldades de leitura em telas pequenas.</p>
+<h3>Excesso de elementos gr&aacute;ficos</h3>
+<p>Muita informa&ccedil;&atilde;o visual pode distrair o leitor. Utilize imagens e ilustra&ccedil;&otilde;es com modera&ccedil;&atilde;o.</p>
+<h3>Falta de consist&ecirc;ncia visual</h3>
+<p>Use o mesmo estilo para t&iacute;tulos, subt&iacute;tulos e corpo de texto ao longo do livro para manter a unidade.</p>
+<h2>Conclus&atilde;o</h2>
+<p>Formatar livros digitais usando o Canva &eacute; uma solu&ccedil;&atilde;o pr&aacute;tica e eficiente para quem deseja criar obras visualmente atraentes sem investir em softwares complexos. Com uma interface intuitiva, recursos de personaliza&ccedil;&atilde;o e ampla biblioteca de elementos gr&aacute;ficos, o Canva possibilita a produ&ccedil;&atilde;o de livros digitais profissionais, acess&iacute;veis e prontos para publica&ccedil;&atilde;o em diversas plataformas.</p>
+<p>Seguindo este guia pr&aacute;tico, &eacute; poss&iacute;vel planejar, diagramar, editar e exportar seu livro digital com qualidade, garantindo uma experi&ecirc;ncia de leitura agrad&aacute;vel e um produto final com aspecto profissional. Dominar as funcionalidades do Canva para esse prop&oacute;sito abre portas para autores independentes, profissionais de marketing e educadores que buscam criar conte&uacute;dos digitais impactantes.</p>
+<p>Para quem est&aacute; come&ccedil;ando, vale a pena dedicar tempo para conhecer cada recurso e experimentar diferentes estilos, aprimorando constantemente a arte de formatar livros digitais. Afinal, a apresenta&ccedil;&atilde;o do conte&uacute;do &eacute; t&atilde;o importante quanto o conte&uacute;do em si na hora de conquistar e manter leitores fi&eacute;is.</p>
+        </div>
+
+        
+    </article>
+</main>
+
+<footer class="gs-footer">
+    <div class="container">
+        <div class="gs-footer__social">
+            
+            
+            
+            
+        </div>
+        
+        <ul class="gs-footer__menu">
+            
+        </ul>
+        
+        
+        <div class="gs-footer__copyright">
+            © 2026 Meu Site - Todos os direitos reservados.
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Carrossel nativo simplificado (substituto das chamadas de script originais caso tenha blocos CMS)
+    document.addEventListener('DOMContentLoaded', function() {
+        document.body.addEventListener('click', function(e) {
+            const btnPrev = e.target.closest('.btn-carousel-prev');
+            if (btnPrev) {
+                const wrapper = btnPrev.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft <= 5) { track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: -scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+            const btnNext = e.target.closest('.btn-carousel-next');
+            if (btnNext) {
+                const wrapper = btnNext.closest('div[id^="carrossel-"]');
+                const track = wrapper.querySelector('.dsc-track');
+                const item = track.querySelector('.dsc-item');
+                if (track && item) {
+                    const scrollAmount = item.offsetWidth + 20;
+                    if (track.scrollLeft + track.offsetWidth >= track.scrollWidth - 5) { track.scrollTo({ left: 0, behavior: 'smooth' }); } 
+                    else { track.scrollBy({ left: scrollAmount, behavior: 'smooth' }); }
+                }
+                return;
+            }
+        });
+    });
+</script>
+</body>
+</html>
